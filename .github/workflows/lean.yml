@@ -1,0 +1,51 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: "3"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the pinned Linux toolchain in the job directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.37.0"
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst
+          echo '7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependencies
+        run: lake env lean --version
+      - name: Fetch the Mathlib cache for the locked revision
+        run: |
+          lake exe cache get --cache-from=forks --scope=1d458375e60665ed99ef7c4e58146dd6ee3597f4 \
+            Mathlib.MeasureTheory.Integral.Bochner.Basic \
+            Mathlib.Analysis.SpecialFunctions.Log.Base \
+            Mathlib.Analysis.SpecialFunctions.Log.Basic \
+            Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics \
+            Mathlib.Data.Nat.Choose.Bounds \
+            Mathlib.MeasureTheory.Constructions.Pi \
+            Mathlib.MeasureTheory.Measure.Stieltjes \
+            Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.Positivity \
+            Mathlib.Tactic.FieldSimp \
+            Mathlib.Tactic.Ring \
+            Mathlib.Topology.Instances.EReal.Lemmas
+      - name: Compile and check the library
+        run: python3 scripts/verify.py

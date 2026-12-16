@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the exact revision of the formalization you used."
+title: "Leaf Testing: Lean 4 formalization"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Wang
+    given-names: Zhaoqing
+version: "1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Leaf Testing: A Logarithmic Gap in Apple Tasting at Fixed Littlestone Dimension"
+  authors:
+    - family-names: Wang
+      given-names: Zhaoqing
+  year: 2026
+  url: "https://zenodo.org/records/25238900"
