@@ -1,6 +1,6 @@
 # Leaf Testing
 
-Lean 4 formalization of [*Leaf Testing: A Logarithmic Gap in Apple Tasting at Fixed Littlestone Dimension*](https://zenodo.org/records/25238900) by Zhaoqing Wang (Rueco).
+Lean 4 formalization of [*Leaf Testing: A Logarithmic Gap in Apple Tasting at Fixed Littlestone Dimension*](https://zenodo.org/records/25238900) by Rueco.
 
 In apple tasting, predicting **one** reveals the label. Predicting **zero** hides both the label and the loss. How much can this cost a learner who already knows the input distribution and can inspect and reorder the entire unlabeled sample?
 
@@ -59,9 +59,9 @@ The [proof guide](docs/proof-guide.md) follows four routes to this bound and exp
 
 ## Verification and attribution
 
-The [verification scope](docs/verification-scope.md) describes the probability model, proof choices and trust assumptions. The paper and formalization were developed with substantial assistance from generative AI tools, including OpenAI Codex. The paper contains the author's contribution statement.
+The [verification scope](docs/verification-scope.md) describes the probability model, proof choices and trust assumptions. The paper and formalization were developed with substantial assistance from generative AI tools. The paper contains the author's contribution statement.
 
-Please cite [Zhaoqing Wang, *Leaf Testing: A Logarithmic Gap in Apple Tasting at Fixed Littlestone Dimension*](https://zenodo.org/records/25238900). When reporting a build or using the Lean proofs, identify the exact source revision as well.
+Please cite [*Leaf Testing: A Logarithmic Gap in Apple Tasting at Fixed Littlestone Dimension*](https://zenodo.org/records/25238900). When reporting a build or using the Lean proofs, identify the exact source revision as well.
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
