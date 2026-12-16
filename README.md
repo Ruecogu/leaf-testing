@@ -67,4 +67,4 @@ Please cite [Zhaoqing Wang, *Leaf Testing: A Logarithmic Gap in Apple Tasting at
 
 ## Licensing
 
-Zhaoqing Wang ([@ruecogu](https://github.com/ruecogu)) licenses the Lean sources, scripts and build configuration under [Apache-2.0](LICENSES/Apache-2.0.txt). Repository documentation, including the README, contribution guide, changelog and guides in `docs/`, is licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The paper is distributed separately under CC BY 4.0. Third-party dependencies retain their own licenses.
+Rueco ([@ruecogu](https://github.com/ruecogu)) licenses the Lean sources, scripts and build configuration under [Apache-2.0](LICENSES/Apache-2.0.txt). Repository documentation, including the README, contribution guide, changelog and guides in `docs/`, is licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The paper is distributed separately under CC BY 4.0. Third-party dependencies retain their own licenses.
